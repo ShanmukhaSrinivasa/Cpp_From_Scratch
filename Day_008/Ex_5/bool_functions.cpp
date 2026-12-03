@@ -7,7 +7,7 @@ bool isEven(int n)
 
 bool isInRange(int value, int min, int max)
 {
-    if(value < min && value > max)
+    if(value < min || value > max)
     {
         return false;
     }
