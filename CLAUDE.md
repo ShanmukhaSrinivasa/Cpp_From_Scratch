@@ -10,9 +10,11 @@ This repo is a daily, from-scratch C++ course. Claude writes the lessons and the
 
 ## Commands
 - **"Day N"**: create `Day_NNN/` (zero-padded to 3 digits) with three files:
-  - `LESSON.md`: the concept, with runnable snippets, a "Key ideas to remember" list at the end, and a link to games.
-  - `EXERCISES.md`: 5–7 exercises, getting harder. Include at least one "break it on purpose" or "predict, then check" exercise.
-  - `NOTES.md`: a template where the learner explains the topic in their own words.
+  - `LESSON.md`: the concept, with runnable snippets, a "Key ideas to remember" list at the end, and a link to games. Start with a short **warm-up refresher** of the earlier facts the day builds on, and end each section with a "Check yourself" question whose answer is hidden in `<details>`.
+  - `EXERCISES.md`: 5–7 exercises, getting harder. Include at least one "break it on purpose" or "predict, then check" exercise. Each exercise names the lesson section it uses.
+  - `NOTES.md`: a template where the learner explains the topic in their own words. Each question names the lesson section that answers it, and harder ones get an optional sentence starter.
+
+  The learner said they sometimes don't have enough information to answer the questions. So never ask (in NOTES, exercises or quizzes) for a fact or idea the lessons haven't explained yet. If a question needs a new idea, explain it in the lesson first.
 
   First read `ROADMAP.md` for that day's topic, and the previous day's `NOTES.md` to spot misunderstandings. Briefly address any you find at the start of the new lesson. Use only concepts from earlier days. After writing the lesson, add a row for the day to the progress log in `ROADMAP.md`.
   Every 7th day is a **Build Day**: one small program that combines that week's topics.
