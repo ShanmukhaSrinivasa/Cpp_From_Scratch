@@ -66,6 +66,7 @@ Or just tell Claude: **`commit and push my work`**
 | **`Day 2`** (any number) | Creates `Day_002/` with `LESSON.md`, `EXERCISES.md` and `NOTES.md`. |
 | **`review Day 2`** | Compiles and checks your exercise code and notes, explains mistakes, gives hints, and then writes `ANSWERS.md` for revision. |
 | **`answers Day 2`** | Writes or updates only the `ANSWERS.md` revision sheet. |
+| **`asm 1`** (any number) | The assembly side track: creates `Assembly/A01/`, a short lesson on reading the machine code your C++ becomes. `review asm 1` reviews it. |
 | **`quiz me on Day 1-5`** | A quick test of 5–10 questions from those days, without looking. Good for revision. |
 | **`explain <topic> again`** | A different explanation of something you didn't get, e.g. `explain pointers again`. |
 | **`why does <thing> happen?`** | Ask anything. Going deep is the whole point of this course. |
@@ -75,6 +76,7 @@ Or just tell Claude: **`commit and push my work`**
 ### Typical day
 ```
 git pull
+→ read one part of GLOSSARY.md (10 minutes)
 → "where am I?"
 → "Day 3"
    ... read LESSON.md, do EXERCISES.md, fill NOTES.md ...
@@ -89,6 +91,7 @@ git pull
 ```
 START_HERE.md     ← this file
 ROADMAP.md        full plan + progress log
+GLOSSARY.md       every definition and rule so far; read a part every day
 CLAUDE.md         instructions Claude reads automatically (no need to touch it)
 README.md         short description for GitHub
 Day_001/
@@ -97,6 +100,8 @@ Day_001/
   NOTES.md        explain it in your own words
   ANSWERS.md      revision sheet (after review)
   Ex_1/ Ex_2/ …   your code
+Assembly/
+  A01/            assembly side track, lesson 1 (same LESSON / EXERCISES / NOTES layout)
 ```
 
 ## 5. Compile & run (reminder)

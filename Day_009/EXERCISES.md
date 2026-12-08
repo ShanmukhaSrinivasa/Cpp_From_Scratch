@@ -151,21 +151,50 @@ Run it twice.
    `std::cout` lines (printing 200,000 lines is slow). Does it crash? Why? (Hint: §7 says how
    many frames fit.) Then try `countdown(10000)`.
 
-## Ex 7 (bonus) — Read a real frame (§8)
-Compile the `addOne` program from §8 to assembly:
+## Ex 7 (bonus, optional) — Spot the pattern in a real frame (§8)
+**This one is optional.** You don't need to understand assembly to finish Day 9, and you
+don't need to understand every line below. It's a "spot the pattern" game with three small
+questions.
+
+**The only idea you need:** inside a function, the register `rbp` is like a **bookmark** at
+the start of that function's frame. Everything is found by counting bytes from the
+bookmark:
+- **minus** (`-4(%rbp)`) = **below** the bookmark = this function's **own locals**,
+- **plus** (`16(%rbp)`) = **above** the bookmark = the space the **caller** made for the
+  parameters.
+
+Here's the real assembly of `addOne` from §8, with every line translated:
+
+| Assembly line | In plain words |
+|---|---|
+| `pushq %rbp` | Save the caller's bookmark. |
+| `movq %rsp, %rbp` | Put **my** bookmark here, at the top of the stack. |
+| `subq $16, %rsp` | Make room for my frame: 16 bytes. |
+| `movl %ecx, 16(%rbp)` | Store the argument (it arrived in `ecx`) as the parameter `x`. |
+| `movl 16(%rbp), %eax` | Load `x` into `eax`. |
+| `addl $1, %eax` | Add 1. |
+| `movl %eax, -4(%rbp)` | Store that in `result`. |
+| `movl -4(%rbp), %eax` | Load `result` into `eax` (that's the return value). |
+| `addq $16, %rsp` | Give my 16 bytes back. |
+| `popq %rbp` | Put the caller's bookmark back. |
+| `ret` | Jump back to the caller. |
+
+Answer in NOTES, using only the table:
+1. Which line stores the **local** `result`? Is its number plus or minus? Does that match
+   the bookmark rule?
+2. Which line stores the **parameter** `x`? Plus or minus? Why does that make sense?
+3. `addOne` makes room with `subq $16`. In `main`, the same line is `subq $48`. Which
+   function has the bigger frame?
+
+**Optional, if you want to see it on your own computer:** save the `addOne` program as
+`frame.cpp` and run:
 ```bash
 g++ -std=c++20 -O0 -S frame.cpp -o frame.s
 ```
-In `frame.s`, find and label in NOTES:
-1. `addOne`'s **prologue** (3 lines) and **epilogue** (3 lines).
-2. The line that stores `main`'s `a`, and the line that stores `b`. Are they positive or
-   negative offsets from `%rbp`? Why?
-3. The line in `addOne` that stores the parameter `x`. Positive or negative?
-4. How many bytes does `main` reserve for its frame (`subq $?, %rsp`), and how many does
-   `addOne` reserve?
-
-Then add a second local to `addOne` (`int doubled = result * 2;` and return that instead).
-Does `addOne`'s `subq` change? Where does `doubled` go?
+Open `frame.s` in VS Code, skip every line that starts with a dot, and find the lines from
+the table. Then add a second local, `int doubled = result * 2;`, return `doubled` instead, and
+run the command again. Do you see a new line with `-8(%rbp)`? (That's `doubled`: the next 4
+bytes further below the bookmark.)
 
 ---
 

@@ -138,3 +138,11 @@ CPU executes. That's what turns "I can write code" into "I understand code".
 | 007 | **Build Day:** number-guessing game | ☑ | Reviewed. Fixed by learner: very-close logic, secret-1 count, difficulty range, stat reset. Last two fixes (too-high gap, final stats) by Claude on request, with FIX comments. NOTES still open: milestones, testing checklist, E1–E3 write-ups, binary search "why 7" |
 | 008 | Functions: parameters, return values | ☑ | Reviewed. Ex 3, 6, 7 correct (Ex 6 refactor done with guidance). To fix: Ex 2 ignores clamp's return value; Ex 4 sign uses `x > 1` and has no missing-return case; Ex 5 isInRange uses `&&` (always true), isPrime(1) is true. NOTES: compiler (not program) reads top to bottom, Ex 4 #3 message is IntelliSense not g++, Ex 7 registers empty |
 | 009 | Scope & the call stack | ☐ | Lesson written (scope, shadowing, lifetime, globals, stack frames seen through addresses, garbage from old frames, recursion, stack overflow, prologue/epilogue). New format: warm-up refresher (memory, hex, registers, call/ret), "check yourself" boxes, NOTES questions point to lesson sections |
+
+## Side track — Assembly (read the machine code your C++ becomes)
+A slow, separate path alongside the main days: x86-64, AT&T syntax (what g++ writes), with
+real `g++ -O0 -S` output only. Type **`asm N`** for the next lesson.
+
+| Lesson | Topic | Done | Notes |
+|---|---|---|---|
+| A01 | Reading your first assembly: the eight words, direction, size letters, `rax`/`eax`, `mov`/`add`/`sub`/`imul`, the trace table, `-O0` vs `-O2` | ☐ | Lesson written |
