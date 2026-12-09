@@ -4,7 +4,7 @@ Every important word, rule and fact from the course, in one place, written to be
 again and again**. Each entry says which day taught it, so you can go back to the full
 lesson.
 
-Part 1 covers what you've **already learned**. Part 6 is a short **preview** of words
+Parts 1–6 cover what you've **already learned**. Part 7 is a short **preview** of words
 you'll meet later, so they won't feel strange when you see them online or in Unity docs.
 
 All numbers here (sizes, limits, exit codes, error messages) were checked on your
@@ -35,7 +35,8 @@ This file grows with the course: each new day's terms get added here.
 - [Part 4 — Control flow: decisions and loops](#part-4--control-flow-decisions-and-loops) (Days 5, 6, 7)
 - [Part 5 — Functions, scope and the call stack](#part-5--functions-scope-and-the-call-stack) (Days 8, 9)
 - [Part 5½ — Assembly track](#part-5--assembly-track) (Assembly lessons)
-- [Part 6 — Coming later: a preview](#part-6--coming-later-a-preview)
+- [Part 6 — Arrays](#part-6--arrays) (Day 10)
+- [Part 7 — Coming later: a preview](#part-7--coming-later-a-preview)
 - [Appendix A — Error and warning messages you've met](#appendix-a--error-and-warning-messages-youve-met)
 - [Appendix B — Rules of thumb](#appendix-b--rules-of-thumb)
 - [Appendix C — C# (Unity) vs C++ at a glance](#appendix-c--c-unity-vs-c-at-a-glance)
@@ -370,15 +371,53 @@ Taught in `Assembly/A01` onwards (the "A" column is the lesson number).
 
 ---
 
-## Part 6 — Coming later: a preview
+## Part 6 — Arrays
+
+| Term | Meaning | Day |
+|---|---|---|
+| **Array** | A fixed number of values of **one type**, side by side in **one block** of memory: `int scores[5];`. The size can't change. | 10 |
+| **Element** | One value inside an array. | 10 |
+| **Index** | The position of an element, in `[ ]`, counting from **0**. It means "skip this many elements". The last index is `count - 1`. | 10 |
+| **Element address** | `&a[i]` = the start of the array + `i` × the element size. For `int`, the elements are 4 bytes apart. | 10 |
+| **`sizeof(array)`** | The whole block in bytes: `int a[5]` → 20. `sizeof(a) / sizeof(a[0])` = the number of elements. | 10 |
+| **`std::size(array)`** | The number of elements (`#include <iterator>`). It only works where the array is declared, not on a function parameter. | 10 |
+| **Initializer list** | `{1, 2}` gives the first values and fills the rest with **0**. `{}` = all zeros. `int a[] = {5, 6, 7};` lets the compiler count. **No braces = garbage.** | 10 |
+| **Range-based `for`** | `for (int s : scores)` = "for each element". `s` is a **copy**, so use it to read, not to change. Like C#'s `foreach`. | 10 |
+| **Out of bounds** | Using an index outside `0 … count-1`. C++ **does not check**: it reads or writes whatever memory is there, and can silently change other variables. | 10 |
+| **Undefined behavior (UB)** | Code the C++ rules give **no meaning** to (like going out of bounds). Anything can happen, including "seems to work". | 10 |
+| **Array parameter** | `void f(int values[], int count)`. Only the array's **start address** (8 bytes) is passed, not a copy, so the function **can change the caller's array**. | 10 |
+| **Array decay** | When an array is passed to a function, it turns into just its start address and **forgets its size**. That's why you always pass the count. | 10 |
+| **2D array** | `int map[rows][cols];`, accessed as `map[row][col]`. Stored **row after row** in one flat block. | 10 |
+| **Scaled-index operand** (asm) | `-32(%rbp,%rax,4)` = the address `rbp - 32 + rax × 4`: an array element in one instruction. | 10 |
+| **`cltq`** (asm) | Widens the 4-byte `int` in `eax` to the full 8-byte `rax`, so it can be used in an address. | 10 |
+
+<details><summary><b>Quick self-test (Part 6)</b></summary>
+
+1. `int a[6];`. What are the first and last valid indexes? What is `sizeof(a)`?
+2. What does `int a[4] = {9};` contain?
+3. Does `a[10] = 1;` on that array give a compile error? What can happen?
+4. Why can a function change an array you pass to it, but not an `int`?
+5. Why can't you write `b = a;` with two arrays? How do you copy one?
+
+**Answers:**
+1. `0` and `5`. `sizeof(a)` is 24 bytes.
+2. `9 0 0 0`.
+3. No error (and usually no warning). It's undefined behavior: it writes into whatever memory
+   is 40 bytes after the start, which may be another variable.
+4. For an array, only its start address is passed, so the function works on the caller's
+   memory. An `int` is copied.
+5. C++ doesn't allow it (`invalid array assignment`). Copy it with a loop, element by element.
+</details>
+
+---
+
+## Part 7 — Coming later: a preview
 
 You **don't need to understand these yet**. They're here so the words aren't strange when
 you meet them. Each one gets a full lesson on the day shown (from `ROADMAP.md`).
 
 | Term | In one line | Day |
 |---|---|---|
-| **Array** | A fixed number of values of the same type, side by side in memory: `int scores[5];` | 10 |
-| **Index** | A position in an array, counting from **0**. | 10 |
 | **Debugger / breakpoint** | A tool that pauses your program at a line so you can look at variables and step line by line. | 12 |
 | **`const`** | "This value can't change after it's set." | 13 |
 | **Reference (`&`)** | Another name for an existing variable. It lets a function change the caller's variable (no copy). | 15, 17 |
@@ -427,6 +466,11 @@ All are real messages from your g++.
 | `warning: control reaches end of non-void function [-Wreturn-type]` | Some path has no `return`. It's a real crash with your g++. | 8 |
 | `warning: infinite recursion detected [-Winfinite-recursion]` | A function always calls itself. The stack will overflow. | 9 |
 | `warning: declaration of 'x' shadows a previous local [-Wshadow]` | An inner variable hides an outer one (only with `-Wshadow`). | 9 |
+| `error: too many initializers for 'int [3]'` | More values in `{ }` than the array's size. | 10 |
+| `error: invalid array assignment` | `b = a;` with two arrays. Copy them with a loop instead. | 10 |
+| `warning: 'sizeof' on array function parameter 'values' will return size of 'int*' [-Wsizeof-array-argument]` | Inside a function, an array parameter is only an address (8 bytes). Pass the count instead. | 10 |
+| `warning: array subscript 7 is above array bounds of 'int [5]' [-Warray-bounds=]` | An index past the end. Only shown with `-O2`. At `-O0` there's usually **no warning at all**. | 10 |
+| `warning: variable 's' set but not used [-Wunused-but-set-variable=]` | Often a range-based `for` that changes the copy `s` instead of the array. | 10 |
 
 **Windows exit codes** (in PowerShell: `echo $LASTEXITCODE`):
 
@@ -460,6 +504,9 @@ All are real messages from your g++.
 16. **Test the edges:** 0, negative numbers, the max, bad input, the first and last try.
 17. **Name functions with verbs** (`readNumber`), and `bool` functions as questions
     (`isEven`).
+18. **Array loops use `i < count`.** The last index is `count - 1`. C++ won't check it for you.
+19. **Always initialize arrays,** at least with `= {}`.
+20. **Pass the count with every array** you give to a function.
 
 ---
 
@@ -479,6 +526,9 @@ All are real messages from your g++.
 | Printing | `Debug.Log(...)` | `std::cout << ... ;` |
 | `Mathf.Clamp`, `Mathf.Abs` | Built in | You wrote your own (Day 8). `std::clamp` and `std::abs` exist too. |
 | Stack trace in errors | Shown in the Console | Use a debugger (Day 12) |
+| Array | `int[] a = new int[5];` on the heap, has `a.Length` | `int a[5] = {};` in the stack frame, no length: track the count |
+| Bad array index | Throws `IndexOutOfRangeException` | **No check**: undefined behavior |
+| `b = a` with arrays | Both names share one array | Error: `invalid array assignment` |
 
 ---
 
@@ -498,3 +548,4 @@ All are real messages from your g++.
 | Stack size (your MinGW `.exe`) | 2 MB |
 | Arguments passed in registers (Windows x64) | the first 4: `ecx`, `edx`, `r8d`, `r9d` |
 | Register holding the return value | `eax` |
+| Address of `a[i]` | start + `i` × `sizeof(element)` |

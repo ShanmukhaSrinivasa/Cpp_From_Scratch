@@ -138,6 +138,7 @@ CPU executes. That's what turns "I can write code" into "I understand code".
 | 007 | **Build Day:** number-guessing game | ☑ | Reviewed. Fixed by learner: very-close logic, secret-1 count, difficulty range, stat reset. Last two fixes (too-high gap, final stats) by Claude on request, with FIX comments. NOTES still open: milestones, testing checklist, E1–E3 write-ups, binary search "why 7" |
 | 008 | Functions: parameters, return values | ☑ | Reviewed. Ex 3, 6, 7 correct (Ex 6 refactor done with guidance). To fix: Ex 2 ignores clamp's return value; Ex 4 sign uses `x > 1` and has no missing-return case; Ex 5 isInRange uses `&&` (always true), isPrime(1) is true. NOTES: compiler (not program) reads top to bottom, Ex 4 #3 message is IntelliSense not g++, Ex 7 registers empty |
 | 009 | Scope & the call stack | ☑ | Reviewed, ANSWERS written. Ex 1, 2, 4, 6 correct. Still open: Ex 3 part 2 (count without a global), Ex 5 prints nothing (sumTo result ignored), Ex 7 notes. NOTES to fix: a frame holds values not addresses, rbp = base of the current frame, readLeftover reused the same memory (not a shared frame), sumTo table flows bottom-up, hex subtraction |
+| 010 | Arrays & loops over arrays | ☐ | Lesson written: indexes from 0, memory layout, init rules, loops & range-for, out-of-bounds UB (`scores[7]` overwrote `lives`), arrays in functions (decay), 2D tile map, scaled-index asm |
 
 ## Side track — Assembly (read the machine code your C++ becomes)
 A slow, separate path alongside the main days: x86-64, AT&T syntax (what g++ writes), with
